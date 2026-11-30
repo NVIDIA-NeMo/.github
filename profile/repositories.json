@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "organization": "NVIDIA-NeMo",
-  "generated_at": "2026-11-23T14:09:03.018781+00:00",
+  "generated_at": "2026-11-30T14:09:45.126591+00:00",
   "source_url": "https://api.github.com/orgs/NVIDIA-NeMo/repos",
   "scope": "All public repositories, including archived repos and repos excluded from promotion.",
   "field_notes": {
@@ -409,7 +409,7 @@
     {
       "name": "Gym",
       "full_name": "NVIDIA-NeMo/Gym",
-      "description": "Evaluate and improve models and agents using environments",
+      "description": "Evaluate and improve AI agents: run agents on tasks, score every attempt, and use the results to optimize the agent or train the model",
       "repository_url": "https://github.com/NVIDIA-NeMo/Gym",
       "readme_api_url": "https://api.github.com/repos/NVIDIA-NeMo/Gym/readme",
       "homepage_url": "https://docs.nvidia.com/nemo/gym/main/about/",
@@ -422,16 +422,20 @@
       },
       "default_branch": "main",
       "topics": [
+        "agent-evaluation",
         "agents",
-        "benchmarks",
-        "environments",
-        "evaluation",
-        "gym",
-        "llm",
-        "reinforcement-learning",
-        "reinforcement-learning-environments",
-        "rl-environment",
-        "rl-training"
+        "ai-agents",
+        "benchmark",
+        "coding-agents",
+        "evaluations",
+        "gym-environment",
+        "gymnasium",
+        "llm-evaluation",
+        "llms",
+        "reinforcement-learning-environment",
+        "reinforcementlearning",
+        "rl-environments",
+        "sandbox"
       ],
       "categories": [],
       "research_preview": null,
