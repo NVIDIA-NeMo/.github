@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "organization": "NVIDIA-NeMo",
-  "generated_at": "2026-11-30T14:09:45.126591+00:00",
+  "generated_at": "2026-12-07T14:08:39.073871+00:00",
   "source_url": "https://api.github.com/orgs/NVIDIA-NeMo/repos",
   "scope": "All public repositories, including archived repos and repos excluded from promotion.",
   "field_notes": {
@@ -429,7 +429,6 @@
         "coding-agents",
         "evaluations",
         "gym-environment",
-        "gymnasium",
         "llm-evaluation",
         "llms",
         "reinforcement-learning-environment",
