@@ -35,6 +35,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: rotate-profile-readme
@@ -46,21 +47,9 @@ jobs:
     env:
       PUSH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
     steps:
-      # The push to main is made by the nemo-automation-bot app, which is allowed to
-      # bypass the pull request requirement. GITHUB_TOKEN stays read-only.
-      - name: Create bot token
-        id: bot
-        if: ${{ env.PUSH == 'true' }}
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          app-id: ${{ vars.BOT_ID }}
-          private-key: ${{ secrets.BOT_KEY }}
-          permission-contents: write
-
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          token: ${{ steps.bot.outputs.token || github.token }}
-          persist-credentials: ${{ env.PUSH == 'true' }}
+          persist-credentials: false
 
       - name: Render README and catalog
         env:
@@ -69,25 +58,22 @@ jobs:
         run: python3 scripts/rotate_readme.py ${DRY_RUN:+--dry-run}
 
       - name: Commit and push
+        id: commit
         if: ${{ env.PUSH == 'true' }}
-        env:
-          GH_TOKEN: ${{ steps.bot.outputs.token }}
-          BOT_SLUG: ${{ steps.bot.outputs.app-slug }}
         run: |
           git add profile rotation
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-          bot_id=$(gh api "/users/${BOT_SLUG}[bot]" --jq .id)
-          git config user.name "${BOT_SLUG}[bot]"
-          git config user.email "${bot_id}+${BOT_SLUG}[bot]@users.noreply.github.com"
-          git commit -m "chore: rotate org profile README ($(date -u +%Y-%m))"
-          for attempt in 1 2 3; do
-            git push && exit 0
-            echo "Push attempt ${attempt} failed; rebasing on origin/${GITHUB_REF_NAME}"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-          done
-          echo "Push failed after 3 attempts" >&2
-          exit 1
+          echo "staged=true" | tee -a "$GITHUB_OUTPUT"
+
+      # The push to main is made by the CI-Events release writer as svcnvidia-nemo-ci,
+      # which is allowed to bypass the pull request requirement. It commits the staged
+      # files as "chore: rotate org profile README (<UTC year-month>)" and tries the push
+      # 3 times, rebasing on main between attempts. GITHUB_TOKEN stays read-only.
+      - name: Push through the release writer
+        if: ${{ steps.commit.outputs.staged == 'true' }}
+        uses: NVIDIA-NeMo/FW-CI-templates/.github/actions/release-writer/push-files@a6141a53f3f2dc349bb19ad43da27ccbf9b95ddb # FW-CI-templates release-writer branch commit; re-pin to the merge commit after FW-CI-templates merges
+        with:
+          url: ${{ secrets.OIDC_EXCHANGE_URL }}
