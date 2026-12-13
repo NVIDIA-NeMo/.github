@@ -350,3 +350,4 @@ The governing rule is strict: saving and loading a checkpoint must not change a 
 Some operations do not yet have a deterministic implementation. These are known support limitations rather than newly introduced determinism regressions. A training recipe that uses one of these operations may require a deterministic alternative or a configuration that avoids the unsupported path.
 
 Consult the Megatron Core catalog of [operations without determinism support](https://docs.nvidia.com/megatron-core/developer-guide/nightly/developer/determinism/op-catalog.html#operations-without-determinism-support) for current operator-level coverage gaps and constraints.
+
