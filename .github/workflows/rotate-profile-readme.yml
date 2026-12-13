@@ -74,6 +74,6 @@ jobs:
       # 3 times, rebasing on main between attempts. GITHUB_TOKEN stays read-only.
       - name: Push through the release writer
         if: ${{ steps.commit.outputs.staged == 'true' }}
-        uses: NVIDIA-NeMo/FW-CI-templates/.github/actions/release-writer/push-files@a6141a53f3f2dc349bb19ad43da27ccbf9b95ddb # FW-CI-templates release-writer branch commit; re-pin to the merge commit after FW-CI-templates merges
+        uses: NVIDIA-NeMo/FW-CI-templates/.github/actions/release-writer/push-files@97009cd84af9221bd5981f26ed85e86b188a469d # FW-CI-templates release writer client (#676)
         with:
           url: ${{ secrets.OIDC_EXCHANGE_URL }}
