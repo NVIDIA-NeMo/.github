@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "organization": "NVIDIA-NeMo",
-  "generated_at": "2026-12-07T14:08:39.073871+00:00",
+  "generated_at": "2026-12-14T14:10:50.845455+00:00",
   "source_url": "https://api.github.com/orgs/NVIDIA-NeMo/repos",
   "scope": "All public repositories, including archived repos and repos excluded from promotion.",
   "field_notes": {
@@ -436,6 +436,52 @@
         "rl-environments",
         "sandbox"
       ],
+      "categories": [],
+      "research_preview": null,
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "excluded_from_featured": false
+    },
+    {
+      "name": "labs-agent-experimenter",
+      "full_name": "NVIDIA-NeMo/labs-agent-experimenter",
+      "description": "Research preview: automatically improve AI agents. NeMo Agent Experimenter proposes and evaluates changes to an agent's code, prompts and model setup against benchmarks, and keeps what measurably helps.",
+      "repository_url": "https://github.com/NVIDIA-NeMo/labs-agent-experimenter",
+      "readme_api_url": "https://api.github.com/repos/NVIDIA-NeMo/labs-agent-experimenter/readme",
+      "homepage_url": null,
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "default_branch": "main",
+      "topics": [],
+      "categories": [],
+      "research_preview": null,
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "excluded_from_featured": false
+    },
+    {
+      "name": "labs-agent-memory-datasets",
+      "full_name": "NVIDIA-NeMo/labs-agent-memory-datasets",
+      "description": null,
+      "repository_url": "https://github.com/NVIDIA-NeMo/labs-agent-memory-datasets",
+      "readme_api_url": "https://api.github.com/repos/NVIDIA-NeMo/labs-agent-memory-datasets/readme",
+      "homepage_url": null,
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "default_branch": "main",
+      "topics": [],
       "categories": [],
       "research_preview": null,
       "archived": false,

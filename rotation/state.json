@@ -23,7 +23,9 @@
     "Speech",
     "Run",
     "labs-OO-Agents",
-    "ProRL-Agent-Server"
+    "ProRL-Agent-Server",
+    "labs-agent-experimenter",
+    "labs-agent-memory-datasets"
   ],
   "cursor": 18,
   "history": {
